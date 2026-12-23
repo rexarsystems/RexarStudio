@@ -14,7 +14,11 @@
 
 Rexar Studio is a Windows program for making animated badges, ad banners and social posts. Pick a size, start from a ready design, type your text, choose how it moves, and export. Every picture above was made with it, and each badge is under 50 KB.
 
-> **The first version is on its way.** The download will appear on the [Releases](../../releases) page.
+## Download
+
+**[Download Rexar Studio for Windows](https://github.com/rexarsystems/RexarStudio/releases/latest/download/Rexar-Studio-Setup.exe)** · [What's new in each version](../../releases)
+
+Windows may show an "unknown publisher" message, because the program is new and does not carry a Windows publisher certificate yet.
 
 ## What it does
 
