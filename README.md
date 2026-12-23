@@ -16,6 +16,16 @@ Rexar Studio is a Windows program for making animated badges, ad banners and soc
 
 ## Download
 
+### Install with one command (easiest)
+
+Open PowerShell from the Start menu, paste this command and press Enter. It downloads the program from this page, checks that the file matches the original, then opens it.
+
+```powershell
+$ProgressPreference='SilentlyContinue'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; iwr https://github.com/rexarsystems/RexarStudio/releases/download/v1.0.0/Rexar-Studio-Setup.exe -OutFile $f -UseBasicParsing; if ((Get-FileHash $f).Hash -eq 'c5fd2fb1db402c1101557e4af1bd300d2fbb5996d36686ecbafec342623895f5') { & $f } else { 'File does not match, do not open it' }
+```
+
+### Or download it in your browser
+
 **[Download Rexar Studio for Windows](https://github.com/rexarsystems/RexarStudio/releases/latest/download/Rexar-Studio-Setup.exe)** · [What's new in each version](../../releases)
 
 Windows may show an "unknown publisher" message, because the program is new and does not carry a Windows publisher certificate yet.

@@ -18,6 +18,20 @@
 
 ## التحميل
 
+### التثبيت بأمر واحد (الأسهل)
+
+افتح PowerShell من قائمة ابدأ، والصق هذا الأمر ثم اضغط Enter. يحمّل البرنامج من هذه الصفحة، ويتأكد أن الملف مطابق للأصل، ثم يفتحه.
+
+</div>
+
+```powershell
+$ProgressPreference='SilentlyContinue'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; iwr https://github.com/rexarsystems/RexarStudio/releases/download/v1.0.0/Rexar-Studio-Setup.exe -OutFile $f -UseBasicParsing; if ((Get-FileHash $f).Hash -eq 'c5fd2fb1db402c1101557e4af1bd300d2fbb5996d36686ecbafec342623895f5') { & $f } else { 'File does not match, do not open it' }
+```
+
+<div dir="rtl">
+
+### أو حمّله من المتصفح
+
 **[حمّل ستوديو ريكسار لويندوز](https://github.com/rexarsystems/RexarStudio/releases/latest/download/Rexar-Studio-Setup.exe)** · [الجديد في كل إصدار](../../releases)
 
 قد يعرض ويندوز رسالة «ناشر غير معروف»، لأن البرنامج جديد ولا يحمل شهادة ناشر من ويندوز بعد.
