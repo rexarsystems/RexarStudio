@@ -76,7 +76,7 @@ Lengths are in design pixels, times in seconds, angles in degrees. The origin is
 | `background` | A fill, or `null` for transparent | |
 | `layers` | Layers, from back to front | up to 200 |
 | `frame` | Border around the design, or `null` | |
-| `next_id` | Number for the next new layer | |
+| `next_id` | Number for the next new layer, a whole number | 0 or more |
 
 A **colour** is `[red, green, blue, alpha]`, each 0 to 255. A **fill** has `color`, `color2` (`null` for one colour, otherwise a gradient) and `angle` (0 is left to right, 90 is top to bottom).
 
@@ -100,7 +100,7 @@ A **colour** is `[red, green, blue, alpha]`, each 0 to 255. A **fill** has `colo
 |:--|:--|
 | `Text` | `content` (up to 2000 characters), `font`, `size`, `bold`. The font is not stored in the file |
 | `Shape` | `shape`, `w`, `h`, `radius`. Shapes: `Rect`, `Ellipse`, `Star`, `Burst`, `Shield`, `Heart`, `Check`, `Triangle` |
-| `Image` | `data` (Base64 of a PNG, JPEG, WebP, GIF or BMP file), `w`, `h`, `radius` |
+| `Image` | `data` (plain Base64 of a PNG, JPEG, WebP, GIF or BMP file, without a `data:` prefix), `w`, `h`, `radius` |
 
 **Enter and exit:** `None`, `Fade`, `SlideUp`, `SlideDown`, `SlideLeft`, `SlideRight`, `Zoom`, `Pop`, `Spin`, `Wipe`, `Type`
 
@@ -108,7 +108,7 @@ A **colour** is `[red, green, blue, alpha]`, each 0 to 255. A **fill** has `colo
 
 ## The frame
 
-`kind`, `color`, `color2`, `width`, `radius` (0 is sharp corners, 1 is fully round) and `time` (length of one cycle).
+`kind`, `color`, `color2`, `width`, `radius` (0 is sharp corners, 1 is fully round) and `time` (length of one cycle). `color2` is always a colour here, never `null`, even for kinds that use one colour.
 
 **Kinds:** `Line`, `Double`, `Dashed`, `Corners`, `Shine`, `Fire`, `Electric`, `Neon`, `Rainbow`, `Lights`, `Stars`, `Candy`
 
