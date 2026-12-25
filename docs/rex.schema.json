@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rexarsystems/RexarStudio/main/docs/rex.schema.json",
+  "title": "Rexar Studio project (.rex)",
+  "description": "An editable animated design made with Rexar Studio by Rexar Systems.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 30
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 50
+    },
+    "background": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/fill"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "frame": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/frame"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "next_id": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "width",
+    "height",
+    "duration",
+    "fps",
+    "layers",
+    "next_id"
+  ],
+  "$defs": {
+    "color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "red, green, blue, alpha"
+    },
+    "fill": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "color2": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/color"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        }
+      },
+      "required": [
+        "color",
+        "angle"
+      ]
+    },
+    "motion": {
+      "enum": [
+        "None",
+        "Fade",
+        "SlideUp",
+        "SlideDown",
+        "SlideLeft",
+        "SlideRight",
+        "Zoom",
+        "Pop",
+        "Spin",
+        "Wipe",
+        "Type"
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "Text": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "font": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 4,
+                      "maximum": 1500
+                    },
+                    "bold": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "content",
+                    "font",
+                    "size",
+                    "bold"
+                  ]
+                }
+              },
+              "required": [
+                "Text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Shape": {
+                  "type": "object",
+                  "properties": {
+                    "shape": {
+                      "enum": [
+                        "Rect",
+                        "Ellipse",
+                        "Star",
+                        "Burst",
+                        "Shield",
+                        "Heart",
+                        "Check",
+                        "Triangle"
+                      ]
+                    },
+                    "w": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 8192
+                    },
+                    "h": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 8192
+                    },
+                    "radius": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 4096
+                    }
+                  },
+                  "required": [
+                    "shape",
+                    "w",
+                    "h",
+                    "radius"
+                  ]
+                }
+              },
+              "required": [
+                "Shape"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "Image": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string",
+                      "contentEncoding": "base64"
+                    },
+                    "w": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 8192
+                    },
+                    "h": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 8192
+                    },
+                    "radius": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 4096
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "w",
+                    "h",
+                    "radius"
+                  ]
+                }
+              },
+              "required": [
+                "Image"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "fill": {
+          "$ref": "#/$defs/fill"
+        },
+        "stroke": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "stroke_color": {
+          "$ref": "#/$defs/color"
+        },
+        "shadow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "x": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -3600,
+          "maximum": 3600
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "enter": {
+          "$ref": "#/$defs/motion"
+        },
+        "enter_time": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "exit": {
+          "$ref": "#/$defs/motion"
+        },
+        "exit_time": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "looping": {
+          "enum": [
+            "None",
+            "Pulse",
+            "Float",
+            "Swing",
+            "Rotate",
+            "Shine",
+            "Blink",
+            "Shake"
+          ]
+        },
+        "loop_time": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "fill",
+        "stroke",
+        "stroke_color",
+        "shadow",
+        "x",
+        "y",
+        "rotation",
+        "opacity",
+        "visible",
+        "start",
+        "end",
+        "enter",
+        "enter_time",
+        "exit",
+        "exit_time",
+        "looping",
+        "loop_time"
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "Line",
+            "Double",
+            "Dashed",
+            "Corners",
+            "Shine",
+            "Fire",
+            "Electric",
+            "Neon",
+            "Rainbow",
+            "Lights",
+            "Stars",
+            "Candy"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "color2": {
+          "$ref": "#/$defs/color"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 200
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "kind",
+        "color",
+        "color2",
+        "width",
+        "radius",
+        "time"
+      ]
+    }
+  }
+}

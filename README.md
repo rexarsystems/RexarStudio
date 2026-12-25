@@ -56,6 +56,10 @@ Windows may show an "unknown publisher" message, because the program is new and 
 Get-FileHash .\Rexar-Studio-Setup.exe
 ```
 
+## Project files (`.rex`)
+
+Rexar Studio saves editable projects as `.rex` files. [What is inside a `.rex` file](docs/rex-format.md) describes the format, with a JSON Schema.
+
 ## Questions and ideas
 
 Join us on the [Rexar forums](https://forum.rexar.net).
