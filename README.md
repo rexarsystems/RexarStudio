@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.png" width="120" alt="Rexar Studio logo"></p>
 <h1 align="center">Rexar Studio</h1>
-<p align="center"><b>Animated badges and banners</b><br><a href="README.ar.md">العربية</a> · <a href="https://rexar.net">rexar.net</a> · <a href="https://forum.rexar.net">Community</a></p>
+<p align="center"><b>Animated badges, banners and stickers</b><br><a href="README.ar.md">العربية</a> · <a href="https://rexar.net">rexar.net</a> · <a href="https://forum.rexar.net">Community</a></p>
 
 <p align="center">
 <img src="docs/examples/badge-gold.gif" alt="Gold badge">
@@ -11,17 +11,25 @@
 <img src="docs/examples/badge-fire.gif" alt="Fire frame">
 </p>
 <p align="center"><img src="docs/examples/banner-sale.gif" alt="Sale banner"></p>
+<p align="center">
+<img src="docs/examples/sticker-morning.gif" width="100" alt="Good morning">
+<img src="docs/examples/sticker-friday.gif" width="100" alt="Blessed Friday">
+<img src="docs/examples/sticker-coffee.gif" width="100" alt="Welcome">
+<img src="docs/examples/sticker-congrats.gif" width="100" alt="Congratulations">
+<img src="docs/examples/sticker-love.gif" width="100" alt="I love you all">
+<img src="docs/examples/sticker-laugh.gif" width="100" alt="Laughing">
+</p>
 
-Rexar Studio is a Windows program for making animated badges, ad banners and social posts. Pick a size, start from a ready design, type your text, choose how it moves, and export. Every picture above was made with it, and each badge is under 50 KB.
+Rexar Studio is a Windows program for making animated badges, ad banners, social posts and phone stickers. Pick a size, start from a ready design, type your text, choose how it moves, and export. Every picture above was made with it, and each badge is under 50 KB.
 
 ## Download
 
 ### Install with one command (easiest)
 
-Open PowerShell from the Start menu, paste this command and press Enter. It downloads the program from this page, checks that the file matches the original, then opens it.
+Open PowerShell from the Start menu, paste this command and press Enter. It downloads the latest version from this page, checks that the file matches the original, then opens it.
 
 ```powershell
-$ProgressPreference='SilentlyContinue'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; iwr https://github.com/rexarsystems/RexarStudio/releases/download/v1.0.0/Rexar-Studio-Setup.exe -OutFile $f -UseBasicParsing; if ((Get-FileHash $f).Hash -eq 'c5fd2fb1db402c1101557e4af1bd300d2fbb5996d36686ecbafec342623895f5') { & $f } else { 'File does not match, do not open it' }
+$ProgressPreference='SilentlyContinue'; $u='https://github.com/rexarsystems/RexarStudio/releases/latest/download'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; iwr "$u/Rexar-Studio-Setup.exe" -OutFile $f -UseBasicParsing; iwr "$u/SHA256.txt" -OutFile "$f.txt" -UseBasicParsing; if ((Get-Content "$f.txt") -match (Get-FileHash $f).Hash) { & $f } else { 'File does not match, do not open it' }
 ```
 
 ### Or download it in your browser
@@ -34,10 +42,12 @@ Windows may show an "unknown publisher" message, because the program is new and 
 
 - **Ready sizes:** forum badges and ranks, standard ad banners, stories and posts, or any size of your own.
 - **Real Arabic and English:** letters join correctly, and the whole program flips between right-to-left and left-to-right.
+- **Drawing library:** 48 drawings of people, faces, animals, nature, sky and things. Change their colour and add a white outline.
+- **Phone stickers:** ready animated designs for WhatsApp and Telegram. WhatsApp packs open on Android with the Sticker Maker app; Telegram stickers are added through the Stickers bot, with the steps shown in the program.
 - **Motion:** entrances, exits and looping effects for each item, set on a simple timeline.
 - **12 frames, 8 of them animated:** shine, fire, electric, neon, rainbow, lights, stars and candy stripes.
 - **Maximum file size:** type the limit of your forum or ad network, and colours and motion are reduced only as much as needed to fit.
-- **Export:** GIF, WebP, APNG, or a still PNG.
+- **Export:** GIF, WebP, APNG, or a still PNG, then share with one of the buttons.
 - **Private:** no account and no upload. The program only connects to check for updates, and you can turn that off.
 
 ## Screenshots
@@ -45,6 +55,8 @@ Windows may show an "unknown publisher" message, because the program is new and 
 ![Home](docs/screenshots/home-en.png)
 
 ![Editor](docs/screenshots/editor-en.png)
+
+![Drawing library, in Arabic](docs/screenshots/drawings-ar.png)
 
 ## Safe downloads
 

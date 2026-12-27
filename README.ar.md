@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.png" width="120" alt="شعار ستوديو ريكسار"></p>
 <h1 align="center">ستوديو ريكسار</h1>
-<p align="center"><b>أوسمة وبنرات متحركة</b><br><a href="README.md">English</a> · <a href="https://rexar.net">rexar.net</a> · <a href="https://forum.rexar.net">المنتدى</a></p>
+<p align="center"><b>أوسمة وبنرات وملصقات متحركة</b><br><a href="README.md">English</a> · <a href="https://rexar.net">rexar.net</a> · <a href="https://forum.rexar.net">المنتدى</a></p>
 
 <p align="center">
 <img src="docs/examples/badge-gold.gif" alt="وسام ذهبي">
@@ -11,21 +11,29 @@
 <img src="docs/examples/badge-fire.gif" alt="إطار نار">
 </p>
 <p align="center"><img src="docs/examples/banner-sale.gif" alt="بنر تخفيضات"></p>
+<p align="center">
+<img src="docs/examples/sticker-morning.gif" width="100" alt="صباح الخير">
+<img src="docs/examples/sticker-friday.gif" width="100" alt="جمعة مباركة">
+<img src="docs/examples/sticker-coffee.gif" width="100" alt="حياكم الله">
+<img src="docs/examples/sticker-congrats.gif" width="100" alt="ألف مبروك">
+<img src="docs/examples/sticker-love.gif" width="100" alt="أحبكم">
+<img src="docs/examples/sticker-laugh.gif" width="100" alt="ضحك">
+</p>
 
 <div dir="rtl">
 
-برنامج لويندوز يصنع الأوسمة المتحركة والبنرات الإعلانية والمنشورات. اختر المقاس، وابدأ من تصميم جاهز، واكتب نصك، وحدد حركته، ثم صدّره. كل الصور التي في الأعلى من صنع البرنامج، وكل وسام منها أقل من 50 كيلوبايت.
+برنامج لويندوز يصنع الأوسمة المتحركة والبنرات الإعلانية والمنشورات وملصقات الجوال. اختر المقاس، وابدأ من تصميم جاهز، واكتب نصك، وحدد حركته، ثم صدّره. كل الصور التي في الأعلى من صنع البرنامج، وكل وسام منها أقل من 50 كيلوبايت.
 
 ## التحميل
 
 ### التثبيت بأمر واحد (الأسهل)
 
-افتح PowerShell من قائمة ابدأ، والصق هذا الأمر ثم اضغط Enter. يحمّل البرنامج من هذه الصفحة، ويتأكد أن الملف مطابق للأصل، ثم يفتحه.
+افتح PowerShell من قائمة ابدأ، والصق هذا الأمر ثم اضغط Enter. يحمّل أحدث إصدار من هذه الصفحة، ويتأكد أن الملف مطابق للأصل، ثم يفتحه.
 
 </div>
 
 ```powershell
-$ProgressPreference='SilentlyContinue'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; iwr https://github.com/rexarsystems/RexarStudio/releases/download/v1.0.0/Rexar-Studio-Setup.exe -OutFile $f -UseBasicParsing; if ((Get-FileHash $f).Hash -eq 'c5fd2fb1db402c1101557e4af1bd300d2fbb5996d36686ecbafec342623895f5') { & $f } else { 'File does not match, do not open it' }
+$ProgressPreference='SilentlyContinue'; $u='https://github.com/rexarsystems/RexarStudio/releases/latest/download'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; iwr "$u/Rexar-Studio-Setup.exe" -OutFile $f -UseBasicParsing; iwr "$u/SHA256.txt" -OutFile "$f.txt" -UseBasicParsing; if ((Get-Content "$f.txt") -match (Get-FileHash $f).Hash) { & $f } else { 'File does not match, do not open it' }
 ```
 
 <div dir="rtl">
@@ -40,10 +48,12 @@ $ProgressPreference='SilentlyContinue'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; i
 
 - **مقاسات جاهزة:** أوسمة ورتب المنتديات، والبنرات الإعلانية المعروفة، والستوري والمنشورات، أو أي مقاس تريده.
 - **عربية صحيحة وإنجليزية:** الحروف متصلة كما يجب، والواجهة كلها تنعكس مع اللغة.
+- **مكتبة رسومات:** 48 رسمة لأشخاص ووجوه وحيوانات وطبيعة وسماء وأشياء، تغيّر لونها وتضيف لها حدًا أبيض.
+- **ملصقات الجوال:** تصاميم متحركة جاهزة لواتساب وتيليجرام. حزمة واتساب تفتحها على أندرويد بتطبيق Sticker Maker، وملصقات تيليجرام تضيفها من بوت الملصقات، والخطوات مكتوبة داخل البرنامج.
 - **الحركة:** دخول وخروج وحركة مستمرة لكل عنصر، على خط زمني بسيط.
 - **12 إطارًا، منها 8 متحركة:** لمعة ونار وكهرباء ونيون وقوس قزح ومصابيح ونجوم وخطوط.
 - **أقصى حجم للملف:** اكتب حد منتداك أو شبكة الإعلانات، والبرنامج يخفف الألوان والحركة قدر الحاجة فقط.
-- **التصدير:** GIF و WebP و APNG، أو صورة ثابتة PNG.
+- **التصدير:** GIF و WebP و APNG، أو صورة ثابتة PNG، ثم شارك بأحد الأزرار.
 - **الخصوصية:** لا حساب ولا رفع لتصاميمك. يتصل البرنامج فقط لفحص التحديثات، ويمكنك إيقاف ذلك.
 
 ## صور من البرنامج
@@ -51,6 +61,8 @@ $ProgressPreference='SilentlyContinue'; $f="$env:TEMP\Rexar-Studio-Setup.exe"; i
 ![الصفحة الرئيسية](docs/screenshots/home-ar.png)
 
 ![المحرر](docs/screenshots/editor-ar.png)
+
+![مكتبة الرسومات](docs/screenshots/drawings-ar.png)
 
 ![نافذة التصدير وأقصى حجم للملف](docs/screenshots/export-ar.png)
 
